@@ -6,7 +6,7 @@
 /*   By: pabalvar <pabalvar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 19:31:36 by pabalvar          #+#    #+#             */
-/*   Updated: 2026/07/21 19:31:37 by pabalvar         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:41:00 by pabalvar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ public:
 	Bureaucrat& operator=(const Bureaucrat& other);
 	~Bureaucrat();
 
+	void setGrade(int grade);
 	const std::string& getName() const;
 	int getGrade() const;
 

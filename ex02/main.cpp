@@ -5,52 +5,151 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: pabalvar <pabalvar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/21 20:04:31 by pabalvar          #+#    #+#             */
-/*   Updated: 2026/07/21 20:04:33 by pabalvar         ###   ########.fr       */
+/*   Created: 2025/07/19 18:49:07 by usuario           #+#    #+#             */
+/*   Updated: 2026/12/01 13:15:20 by pabalvar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Bureaucrat.hpp"
 #include "ShrubberyCreationForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
-#include <iostream>
-#include <cstdlib>
-#include <ctime>
+#include "Bureaucrat.hpp"
+#include "AForm.hpp"
 
 int main()
 {
-	std::srand(static_cast<unsigned int>(std::time(NULL)));
+	ShrubberyCreationForm shrubbery("Tree");
+	RobotomyRequestForm robotomy("Mort");
+	PresidentialPardonForm presidential("House");
 
+	std::cout << "\n --------------------- \n\n";
 	try
 	{
-		Bureaucrat highGrade("Alice", 1);
-		Bureaucrat lowGrade("Bob", 140);
-
-		ShrubberyCreationForm shrubbery("home");
+		Bureaucrat mike("Mike", 150);
+		std::cout << mike << std::endl;
 		std::cout << shrubbery << std::endl;
-
-		highGrade.signForm(shrubbery);
-		highGrade.executeForm(shrubbery);
-
-		RobotomyRequestForm robotomy("Bender");
-		lowGrade.signForm(robotomy);
-		highGrade.signForm(robotomy);
-		highGrade.executeForm(robotomy);
-
-		PresidentialPardonForm pardon("Snowden");
-		highGrade.signForm(pardon);
-		highGrade.executeForm(pardon);
-
-		ShrubberyCreationForm unsignedForm("office");
-		highGrade.executeForm(unsignedForm);
-
-		lowGrade.executeForm(shrubbery);
+		mike.signForm(shrubbery);
+		mike.executeForm(shrubbery);
+		std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
 	}
-	catch (std::exception& e)
+	catch(const std::exception& e)
 	{
-		std::cout << "Exception: " << e.what() << std::endl;
+		std::cerr << e.what() << '\n';
 	}
 
+	std::cout << "\n --------------------- \n\n";
+	try
+	{
+		Bureaucrat mike("Mike", 140);
+		std::cout << mike << std::endl;
+		std::cout << shrubbery << std::endl;
+		mike.signForm(shrubbery);
+		mike.executeForm(shrubbery);
+		std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+
+	std::cout << "\n --------------------- \n\n";
+	try
+	{
+		Bureaucrat mike("Mike", 75);
+		std::cout << mike << std::endl;
+		std::cout << shrubbery << std::endl;
+		std::cout << robotomy << std::endl;
+		mike.signForm(shrubbery);
+		mike.executeForm(shrubbery);
+		mike.signForm(robotomy);
+		mike.executeForm(robotomy);
+		std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+
+	std::cout << "\n --------------------- \n\n";
+	try
+	{
+		Bureaucrat mike("Mike", 70);
+		std::cout << mike << std::endl;
+		std::cout << shrubbery << std::endl;
+		std::cout << robotomy << std::endl;
+		mike.signForm(shrubbery);
+		mike.executeForm(shrubbery);
+		mike.signForm(robotomy);
+		mike.executeForm(robotomy);
+		std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+
+	std::cout << "\n --------------------- \n\n";
+	try
+	{
+		Bureaucrat mike("Mike", 40);
+		std::cout << mike << std::endl;
+		std::cout << shrubbery << std::endl;
+		std::cout << robotomy << std::endl;
+		std::cout << presidential << std::endl;
+		mike.signForm(shrubbery);
+		mike.executeForm(shrubbery);
+		mike.signForm(robotomy);
+		mike.executeForm(robotomy);
+		mike.signForm(presidential);
+		std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+
+	std::cout << "\n --------------------- \n\n";
+	try
+	{
+		Bureaucrat mike("Mike", 20);
+		std::cout << mike << std::endl;
+		std::cout << shrubbery << std::endl;
+		std::cout << robotomy << std::endl;
+		std::cout << presidential << std::endl;
+		mike.signForm(shrubbery);
+		mike.executeForm(shrubbery);
+		mike.signForm(robotomy);
+		mike.executeForm(robotomy);
+		mike.signForm(presidential);
+		mike.executeForm(presidential);
+		std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+
+	std::cout << "\n --------------------- \n\n";
+	try
+	{
+		Bureaucrat mike("Mike", 2);
+		std::cout << mike << std::endl;
+		std::cout << shrubbery << std::endl;
+		std::cout << robotomy << std::endl;
+		std::cout << presidential << std::endl;
+		mike.signForm(shrubbery);
+		mike.executeForm(shrubbery);
+		mike.signForm(robotomy);
+		mike.executeForm(robotomy);
+		mike.signForm(presidential);
+		mike.executeForm(presidential);
+		std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+
+	std::cout << "\n --------------------- \n\n";
 	return 0;
 }

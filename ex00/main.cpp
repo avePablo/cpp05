@@ -5,88 +5,86 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: pabalvar <pabalvar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/21 19:32:00 by pabalvar          #+#    #+#             */
-/*   Updated: 2026/07/21 19:32:01 by pabalvar         ###   ########.fr       */
+/*   Created: 2025/07/19 18:49:07 by usuario           #+#    #+#             */
+/*   Updated: 2026/12/01 12:51:32 by pabalvar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
-#include <iostream>
 
 int main()
 {
-	try
-	{
-		Bureaucrat a("Alice", 1);
-		std::cout << a << std::endl;
-	}
-	catch (std::exception& e)
-	{
-		std::cout << "Exception: " << e.what() << std::endl;
-	}
+    try
+    {
+        Bureaucrat bob ("Bob", 10);
+        std::cout << bob << std::endl;   
+        Bureaucrat tom;
+        std::cout << tom << std::endl;
+        tom.decrementGrade();
+        std::cout << tom << std::endl;
+        std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << '\n';
+    }
 
-	try
-	{
-		Bureaucrat b("Bob", 150);
-		std::cout << b << std::endl;
-	}
-	catch (std::exception& e)
-	{
-		std::cout << "Exception: " << e.what() << std::endl;
-	}
+    std::cout << "\n --------------------- \n\n";
 
-	try
-	{
-		Bureaucrat c("Charlie", 0);
-		std::cout << c << std::endl;
-	}
-	catch (std::exception& e)
-	{
-		std::cout << "Exception: " << e.what() << std::endl;
-	}
+    try
+    {
+        Bureaucrat alice ("Alice", 1);
+        std::cout << alice << std::endl;
+        alice.incrementGrade();
+        std::cout << alice << std::endl;
+        std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << '\n';
+    }
 
-	try
-	{
-		Bureaucrat d("Dave", 151);
-		std::cout << d << std::endl;
-	}
-	catch (std::exception& e)
-	{
-		std::cout << "Exception: " << e.what() << std::endl;
-	}
+    std::cout << "\n --------------------- \n\n";
 
-	try
-	{
-		Bureaucrat e("Eve", 1);
-		e.incrementGrade();
-		std::cout << e << std::endl;
-	}
-	catch (std::exception& ex)
-	{
-		std::cout << "Exception: " << ex.what() << std::endl;
-	}
+    try
+    {
+        Bureaucrat alice ("Alice", 2);
+        std::cout << alice << std::endl;
+        alice.incrementGrade();
+        std::cout << alice << std::endl;
+        alice.setGrade(150);
+        std::cout << alice << std::endl;
+        alice.decrementGrade();
+        std::cout << alice << std::endl;
+        std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << '\n';
+    }
 
-	try
-	{
-		Bureaucrat f("Frank", 150);
-		f.decrementGrade();
-		std::cout << f << std::endl;
-	}
-	catch (std::exception& ex)
-	{
-		std::cout << "Exception: " << ex.what() << std::endl;
-	}
+    std::cout << "\n --------------------- \n\n";
 
-	try
-	{
-		Bureaucrat g("Grace", 2);
-		g.incrementGrade();
-		std::cout << g << std::endl;
-	}
-	catch (std::exception& ex)
-	{
-		std::cout << "Exception: " << ex.what() << std::endl;
-	}
+    try
+    {
+        Bureaucrat bob ("Bob", 10);
+        std::cout << bob << std::endl;   
+        Bureaucrat alice ("Alice", 2);
+        std::cout << alice << std::endl;
+        alice.incrementGrade();
+        std::cout << alice << std::endl;
+        alice.setGrade(149);
+        std::cout << alice << std::endl;
+        alice.decrementGrade();
+        std::cout << alice << std::endl;
+        alice.setGrade(10);
+        std::cout << alice << std::endl;
+        std::cout << "\033[32mEverything went fine \033[0m" << std::endl;
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << '\n';
+    }
 
-	return 0;
+    std::cout << "\n --------------------- \n\n";
 }

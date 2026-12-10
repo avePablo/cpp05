@@ -6,7 +6,7 @@
 /*   By: pabalvar <pabalvar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 19:31:47 by pabalvar          #+#    #+#             */
-/*   Updated: 2026/07/21 19:31:48 by pabalvar         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:40:52 by pabalvar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,15 @@ const std::string& Bureaucrat::getName() const
 int Bureaucrat::getGrade() const
 {
 	return _grade;
+}
+
+void Bureaucrat::setGrade(int grade)
+{
+    if (grade < 1)
+        throw GradeTooHighException();
+    else if (grade > 150)
+        throw GradeTooLowException();
+    this->_grade = grade;
 }
 
 void Bureaucrat::incrementGrade()
