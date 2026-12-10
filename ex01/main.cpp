@@ -6,7 +6,7 @@
 /*   By: pabalvar <pabalvar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 18:49:07 by usuario           #+#    #+#             */
-/*   Updated: 2026/12/10 17:00:46 by pabalvar         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:18:12 by pabalvar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int main()
 	try
 	{
 		std::cout << "-- TEST 1 --" << std::endl << std::endl;
-		std::cout << "-creo un form con grado demasiado alto" << std::endl;
+		std::cout << "**creo un form con grado demasiado alto**" << std::endl;
 		Form tooHigh("TooHigh", 0, 50);
 		std::cout << tooHigh << std::endl;
 	}
@@ -32,7 +32,7 @@ int main()
 	try
 	{
 		std::cout << "-- TEST 2 --" << std::endl << std::endl;
-		std::cout << "-creo un form con grado demasiado bajo" << std::endl;
+		std::cout << "**creo un form con grado demasiado bajo**" << std::endl;
 		Form tooLow("TooLow", 50, 151);
 		std::cout << tooLow << std::endl;
 	}
@@ -41,7 +41,7 @@ int main()
 		std::cerr << e.what() << std::endl;
 	}
 
-	std::cout << "\n --------------------- \n\n";
+	std::cout << "\n *-------------------- \n\n";
 	
 	try
 	{
@@ -49,21 +49,22 @@ int main()
 		Bureaucrat alice("Alice", 20);
 		Form taxReturn("TaxReturn", 20, 50);
 		
-		std::cout << "-creo Alice y TaxReturn" << std::endl << std::endl;
+		std::cout << "**creo Alice y TaxReturn**" << std::endl << std::endl;
 		
 		std::cout << alice << std::endl;
 		std::cout << taxReturn << std::endl << std::endl;
 		
-		std::cout << "-Alice intenta firmar" << std::endl;
+		std::cout << "**Alice intenta firmar**" << std::endl;
 		alice.signForm(taxReturn);
 		std::cout << std::endl;
 		std::cout << taxReturn << std::endl;
+		std::cout << std::endl;
 		
-		std::cout << "-creo Bob" << std::endl ;
+		std::cout << "**creo Bob**" << std::endl ;
 		Bureaucrat bob("Bob", 21);
 		std::cout << bob << std::endl<< std::endl;
 		
-		std::cout << "-Bob intenta firmar" << std::endl;
+		std::cout << "**Bob intenta firmar**" << std::endl;
 		bob.signForm(taxReturn);
 	}
 	catch (const std::exception& e)
@@ -77,7 +78,7 @@ int main()
 	{	
 		std::cout << "-- TEST 4 --" << std::endl << std::endl;
 		
-		std::cout << "-creo John y Contract" << std::endl << std::endl;
+		std::cout << "**creo John y Contract**" << std::endl << std::endl;
 		Bureaucrat john("John", 21);
 		Form contract("Contract", 20, 30);
 		std::cout << john << std::endl;
