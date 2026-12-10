@@ -6,7 +6,7 @@
 /*   By: pabalvar <pabalvar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 20:06:55 by pabalvar          #+#    #+#             */
-/*   Updated: 2026/12/10 17:39:27 by pabalvar         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:58:44 by pabalvar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,11 @@ int main()
 	std::cout << boss << std::endl << std::endl;
 
 	std::cout << "\n --------------------- \n\n";
-	std::cout << "-- TEST 1 --" << std::endl << std::endl;
-	std::cout << "**Intern crea y pruebo RobotomyRequestForm**" << std::endl;
-	AForm* rrf = someRandomIntern.makeForm("robotomy request", "Bender");
-	if (rrf)
+	try
 	{
+		std::cout << "-- TEST 1 --" << std::endl << std::endl;
+		std::cout << "**Intern crea y pruebo RobotomyRequestForm**" << std::endl;
+		AForm* rrf = someRandomIntern.makeForm("robotomy request", "Bender");
 		std::cout << *rrf << std::endl << std::endl;
 		std::cout << "**Boss intenta firmar**" << std::endl;
 		boss.signForm(*rrf);
@@ -36,13 +36,17 @@ int main()
 		boss.executeForm(*rrf);
 		delete rrf;
 	}
+	catch (const std::exception& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
 
 	std::cout << "\n --------------------- \n\n";
-	std::cout << "-- TEST 2 --" << std::endl << std::endl;
-	std::cout << "**Intern crea y pruebo ShrubberyCreationForm**" << std::endl;
-	AForm* scf = someRandomIntern.makeForm("shrubbery creation", "garden");
-	if (scf)
+	try
 	{
+		std::cout << "-- TEST 2 --" << std::endl << std::endl;
+		std::cout << "**Intern crea y pruebo ShrubberyCreationForm**" << std::endl;
+		AForm* scf = someRandomIntern.makeForm("shrubbery creation", "garden");
 		std::cout << *scf << std::endl << std::endl;
 		std::cout << "**Boss intenta firmar**" << std::endl;
 		boss.signForm(*scf);
@@ -51,13 +55,17 @@ int main()
 		boss.executeForm(*scf);
 		delete scf;
 	}
+	catch (const std::exception& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
 
 	std::cout << "\n --------------------- \n\n";
-	std::cout << "-- TEST 3 --" << std::endl << std::endl;
-	std::cout << "**Intern crea y pruebo PresidentialPardonForm**" << std::endl;
-	AForm* ppf = someRandomIntern.makeForm("presidential pardon", "Snowden");
-	if (ppf)
+	try
 	{
+		std::cout << "-- TEST 3 --" << std::endl << std::endl;
+		std::cout << "**Intern crea y pruebo PresidentialPardonForm**" << std::endl;
+		AForm* ppf = someRandomIntern.makeForm("presidential pardon", "Snowden");
 		std::cout << *ppf << std::endl << std::endl;
 		std::cout << "**Boss intenta firmar**" << std::endl;
 		boss.signForm(*ppf);
@@ -66,13 +74,23 @@ int main()
 		boss.executeForm(*ppf);
 		delete ppf;
 	}
+	catch (const std::exception& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
 
 	std::cout << "\n --------------------- \n\n";
-	std::cout << "-- TEST 4 --" << std::endl << std::endl;
-	std::cout << "**Intern intenta crear un form desconocido**" << std::endl;
-	AForm* invalid = someRandomIntern.makeForm("form 28C", "nobody");
-	if (!invalid)
-		std::cout << "No form was created." << std::endl;
+	try
+	{
+		std::cout << "-- TEST 4 --" << std::endl << std::endl;
+		std::cout << "**Intern intenta crear un form desconocido**" << std::endl;
+		AForm* invalid = someRandomIntern.makeForm("form 28C", "nobody");
+		delete invalid;
+	}
+	catch (const std::exception& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
 
 	std::cout << "\n --------------------- \n\n";
 	return 0;
